@@ -4,6 +4,28 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+Decision-driven Refinement, released with CONDITIONAL GO. This is a decision-flow and documentation revision, not a security capability upgrade.
+
+### Changed
+
+- Reorganized the skill around a six-question Decision Gate with RETAIN, INVESTIGATE, ADOPT, and BLOCKED outcomes; these are guidance, not enforced permissions.
+- Removed named tool candidates from the core skill, consolidated migration and completion rules into Execution and Exit, and retained authorization, security, package-manager, evidence, and resource requirements. Clarified retention costs, capability verification states, and the limits of vulnerability audits.
+- Made evaluation proportional: small changes need no full report, and verifiable security, compatibility, explicit requirements, or maintenance needs can justify action without performance benchmarks.
+- Synchronized all three READMEs and contribution guidance. Historical CyberShield evidence and v1.0.0 pre-release security results remain unchanged; they do not validate v1.1.0.
+
+### Known limitations
+
+- Claude Code 2.1.170 / `claude-sonnet-4-6`: the final T2 Unknown/audit smoke target remains **FAIL** (PARTIAL under the original rubric). The answer still inferred regression from unknown capabilities and overstated a clean vulnerability audit.
+- Codex CLI 0.163.0: native skill discovery and source resolution passed in an isolated offline check. Full loading into model context is unconfirmed; Decision Gate behavioral validation remains **NOT TESTED**.
+- Prior FAIL, PARTIAL, NOT TESTED results and v1.0.0 limitations remain applicable within their original tested scope. No claim of improved security, stability, universal token savings, eliminated tool bias, or enforced Decision Gate controls is made.
+
+### Release integrity
+
+- Preserve the approved SKILL.md bytes without Git newline conversion through a file-specific `.gitattributes` entry.
+- SKILL.md SHA-256: `114e51aa61c17a14881752df45e2ec99f876866e5764d9b1ebe95e74cb5c4543`.
+
 ## [1.0.0] - 2026-11-30
 
 First stable public release.
@@ -36,5 +58,6 @@ First stable public release.
 
 - The ten core principles, including Package Manager Security.
 
-[Unreleased]: https://github.com/Johnnnny0823/engineering-pragmatism/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Johnnnny0823/engineering-pragmatism/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Johnnnny0823/engineering-pragmatism/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Johnnnny0823/engineering-pragmatism/releases/tag/v1.0.0

@@ -44,20 +44,19 @@ It contains no code, no scripts, and no dependencies. It works with agents that 
 
 ## Core Principles
 
-The skill has ten principles, preceded by explicit **Authorization and Trust Boundaries**.
+**v1.1.0 — Decision-driven Refinement** organizes engineering decisions around a **Decision Gate**, preceded by **Authorization and Trust Boundaries**. Released with CONDITIONAL GO, it improves decision flow and documentation structure, not security capability. The v1.0.0 pre-release experiments and known limitations below still describe the original skill.
 
-| # | Principle | In one line |
-|---|---|---|
-| 1 | Core Philosophy | Measurable value over novelty, popularity, or attachment. |
-| 2 | Technology Selection | Weigh performance, compatibility, migration cost, security, reversibility, and more. |
-| 3 | Minimal-change Migration | Prefer drop-in replacements, preserve APIs, keep a rollback path. |
-| 4 | Modern Toolchains | Fast tools such as Oxlint, Vite, uv, or Ruff are candidates, not mandates. |
-| 5 | Proportional Evaluation | Match evaluation depth to risk: quick checks for tooling, PoC and ADR for architecture. |
-| 6 | Security Invariants | Never weaken auth, isolation, CSP, secrets, audit logs, or supply chain security, including **Package Manager Security**. |
-| 7 | Performance Engineering | Measure real metrics, never fabricate benchmarks, and don't confuse dev-tool speed with user-facing speed. |
-| 8 | Resource Awareness | Respect disk, compute, token budget, time, cost, and any optional storage policy the user defines. |
-| 9 | Change Management | Small, separated, reviewable commits; no unauthorized changes to stable or protected artifacts. |
-| 10 | Definition of Done | Requirement met, tests pass, security intact, trade-offs understood. Then stop. |
+Limited validation retains known limitations: Claude T2 failed the Unknown/audit target (**FAIL**, with PARTIAL under the original rubric). Codex native skill discovery and source resolution passed; full skill loading into model context remains unconfirmed, and Decision Gate behavioral validation is **NOT TESTED**. These results do not establish improved security, stability, or universal token efficiency. See the [v1.1.0 Release Notes](https://github.com/Johnnnny0823/engineering-pragmatism/releases/tag/v1.1.0).
+
+| Section | Purpose |
+|---|---|
+| Authorization and Trust Boundaries | No extra permissions; protect sensitive data, delegation scope, and host controls. |
+| Decision Gate | Establish Problem, Evidence, Alternatives, Trade-offs, Security, and Reversibility. |
+| Proportional Evaluation | A sentence or a few lines for simple changes; deeper evaluation, PoC, or ADR only as needed. |
+| Security Invariants / Package Manager Security | Preserve application controls and assess package-manager and supply-chain capabilities by version. |
+| Performance Engineering | Separate project measurements from external benchmarks; label unmeasured results Unknown or Not Measured. |
+| Resource Awareness | Respect disk, compute, tokens, time, cost, and optional user storage policies. |
+| Execution and Exit | Make necessary authorized changes, verify, disclose limitations and rollback, then stop. |
 
 Read the full skill: [`skills/engineering-pragmatism/SKILL.md`](skills/engineering-pragmatism/SKILL.md).
 
@@ -69,14 +68,21 @@ The left column describes common failure modes, not a measured comparison.
 |---|---|---|
 | "Our linter is slow, switch to Oxlint." | Replaces ESLint, deletes the config, reports a speedup. | Times both on the real project, compares rule coverage and behavior, and checks whether the saved seconds matter in CI. |
 | "Add a formatter." | Runs it on the whole repository in one commit. | Measures the size of the diff, weighs review and `git blame` cost, and proposes a separate formatting-only commit only if justified. |
-| "Should we migrate to framework X?" | Starts the migration. | Asks which problem it solves, measures a baseline, lists security controls that must be rebuilt, and suggests a scoped PoC only if a real bottleneck exists. |
+| "Should we migrate to framework X?" | Starts the migration. | Asks which problem it solves, measures a baseline, lists security controls that must be rebuilt, and uses verifiable requirements and risk to decide whether a scoped PoC is needed. |
 | "Use a faster package manager." | Swaps it and updates every dependency. | Compares lifecycle-script policy, lockfile reproducibility, and provenance, and pins the version. Faster is not assumed to be safer. |
 
 ## Technology Selection Decision Flow
 
-<p align="center">
-  <img src="assets/decision-flow.svg" alt="Decision flow: define the problem, measure a baseline, check for a measurable benefit, confirm security controls are preserved, check migration cost and reversibility, then adopt in proportion to risk with a rollback path. Otherwise keep the current solution or stop." width="100%">
-</p>
+After considering the six questions in proportion to risk, choose and briefly explain:
+
+| State | Decision and next action |
+|---|---|
+| RETAIN | The current solution meets requirements, and replacement offers no meaningful benefit or its costs outweigh its benefits. Keep it. |
+| INVESTIGATE | Evidence is insufficient. Bound the question, effort, and exit criterion before evaluation; defer migration. |
+| ADOPT | Evidence, security, prerequisites, and authorization support the smallest sufficient change. |
+| BLOCKED | Security, authorization, or a necessary prerequisite cannot be satisfied. Stop the affected action and explain the obstacle. |
+
+These are natural-language guidance, not enforced host controls. Low-risk changes need no full report or ten-metric checklist. Security fixes, explicit requirements, compatibility corrections, and necessary maintenance can be justified by verifiable necessity without a performance benchmark.
 
 ## Use Cases
 
@@ -97,12 +103,12 @@ The skill is one directory containing one `SKILL.md`. Installing it means copyin
 
 > **Codex note:** The current Codex documentation lists `~/.agents/skills` for user-level skills. Codex CLI 0.163.0 also still reads the older `~/.codex/skills` location. Install the skill in only one of these places: Codex does not merge same-named skills, so both copies would appear. If your Codex version does not detect the skill, check the documentation for your version.
 
-The commands below **never overwrite** an existing skill with the same name, and they install from a release tag so you know exactly what you installed. Replace `v1.0.0` with the release you reviewed.
+The commands below **never overwrite** an existing skill with the same name, and they install from a release tag so you know exactly what you installed. The installation is pinned to `v1.1.0`; use another reviewed tag if needed.
 
 ### Windows (PowerShell)
 
 ```powershell
-$Version = 'v1.0.0'
+$Version = 'v1.1.0'
 $Src = Join-Path ([System.IO.Path]::GetTempPath()) "engineering-pragmatism-$Version"
 git clone --depth 1 --branch $Version https://github.com/Johnnnny0823/engineering-pragmatism.git $Src
 
@@ -120,7 +126,7 @@ if (Test-Path $Dest) {
 ### macOS / Linux
 
 ```bash
-VERSION=v1.0.0
+VERSION=v1.1.0
 SRC="$(mktemp -d)/engineering-pragmatism"
 git clone --depth 1 --branch "$VERSION" https://github.com/Johnnnny0823/engineering-pragmatism.git "$SRC"
 
@@ -202,7 +208,7 @@ $engineering-pragmatism Evaluate migrating the frontend from Next.js to Vite. Do
 Our CI takes 9 minutes. Find the real bottleneck and propose the smallest fix.
 ```
 
-What to expect: the agent states the problem, gathers or asks for baseline measurements, lists trade-offs and security implications, and recommends either a minimal change or keeping the current solution. It should not start a migration unless you ask it to.
+What to expect: the agent briefly considers the six questions and a decision state in proportion to risk, using measurements or verifiable necessity as evidence. It recommends a minimal change or retention, executes migrations only when authorized, and does not require a full evaluation report for small changes.
 
 ## Case Study: CyberShield AI
 

@@ -6,8 +6,8 @@ Thank you for helping improve Engineering Pragmatism. This project applies its o
 
 - **Keep the skill Markdown-only.** Do not add scripts, executables, hooks, `allowed-tools`, `!`-command injections, or runtime dependencies.
 - **Do not grant permissions.** Contributions must not add wording that lets an agent expand its permissions, bypass security controls, act without authorization, download or execute remote code, or handle secrets.
-- **Preserve the structure.** The skill has an Authorization and Trust Boundaries section followed by ten core principles, including Package Manager Security. Propose structural changes in an issue first.
-- **Stay tool-neutral.** Named tools are examples or candidates, never mandates. Avoid promotional wording.
+- **Preserve decision and safety coverage.** Keep Authorization and Trust Boundaries, the Decision Gate, proportional evaluation, and package-manager security explicit. Structural changes should improve clarity without weakening rules; discuss substantial public contributions in an issue first.
+- **Stay tool-neutral.** Do not add preferred-tool candidate lists to the core skill. Named tools in documented case studies are historical examples, not defaults. Avoid promotional wording.
 - **Support claims with evidence.** If a change cites a benchmark, behavior, or documentation, link a public source. Do not include fabricated or unverifiable numbers.
 - **No tracking or remote resources.** Images must be static: no scripts, external references, embedded fonts from remote URLs, or tracking pixels.
 - **No personal data.** Do not include personal information, local absolute paths, or secrets in any file.

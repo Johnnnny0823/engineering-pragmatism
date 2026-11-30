@@ -1,0 +1,2 @@
+# Preserve approved bytes; recognize the existing CRLF as a line ending.
+/skills/engineering-pragmatism/SKILL.md -text whitespace=cr-at-eol

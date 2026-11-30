@@ -44,20 +44,19 @@ AI Coding Agent 速度快、能力強，也很積極。但這份積極有代價�
 
 ## 核心原則
 
-Skill 包含十項原則，前面另有明確的 **Authorization and Trust Boundaries（授權與信任邊界）**。
+**v1.1.0 — Decision-driven Refinement** 以 **Decision Gate** 組織工程決策，前置 **Authorization and Trust Boundaries** 保留宿主與使用者授權邊界。本版以 CONDITIONAL GO 發布，定位為決策流程與文件結構改善，不是安全能力升級。下方 v1.0.0 發布前實驗與已知限制仍屬原版。
 
-| # | 原則 | 一句話 |
-|---|---|---|
-| 1 | Core Philosophy | 重視可量測的價值，而不是新潮、流行或個人偏好。 |
-| 2 | Technology Selection | 綜合評估效能、相容性、遷移成本、安全性、可逆性等。 |
-| 3 | Minimal-change Migration | 優先選擇直接替換、保留 API、保留回滾路徑。 |
-| 4 | Modern Toolchains | Oxlint、Vite、uv、Ruff 等快速工具是候選，不是必選。 |
-| 5 | Proportional Evaluation | 評估深度與風險相稱：工具鏈快速檢查，架構變更做 PoC 與 ADR。 |
-| 6 | Security Invariants | 不得削弱認證、隔離、CSP、秘密管理、稽核紀錄或供應鏈安全，包含 **Package Manager Security**。 |
-| 7 | Performance Engineering | 量測真實指標、不得捏造基準數據，也不要把開發工具速度當成使用者感受到的速度。 |
-| 8 | Resource Awareness | 尊重磁碟、運算、Token 預算、時間、成本，以及使用者自訂的選用儲存政策。 |
-| 9 | Change Management | 小而分離、可審查的提交；未經授權不得修改穩定版本或受保護成果。 |
-| 10 | Definition of Done | 需求達成、測試通過、安全完整、取捨清楚，然後停止。 |
+本版有限驗證仍有已知限制：Claude T2 的 Unknown／audit 目標為 **FAIL**（原 rubric 為 PARTIAL）；Codex 原生 Skill 發現與來源解析通過，但模型端全文載入未確認，Decision Gate 行為驗證為 **NOT TESTED**。這不證明安全、穩定性或普遍 Token 效率改善；詳見 [v1.1.0 Release Notes](https://github.com/Johnnnny0823/engineering-pragmatism/releases/tag/v1.1.0)。
+
+| 章節 | 用途 |
+|---|---|
+| Authorization and Trust Boundaries | 不授予權限；保護敏感資料、委派範圍與宿主安全控制。 |
+| Decision Gate | 確認 Problem、Evidence、Alternatives、Trade-offs、Security、Reversibility。 |
+| Proportional Evaluation | 簡單修改用一句話或數行；重大變更才深入評估，必要時使用 PoC 或 ADR。 |
+| Security Invariants / Package Manager Security | 保留應用程式安全控制，按實際版本檢查套件管理器與供應鏈能力。 |
+| Performance Engineering | 區分專案實測與外部 benchmark；未量測明確標示 Unknown 或 Not Measured。 |
+| Resource Awareness | 尊重磁碟、運算、Token、時間、成本與選用的使用者儲存政策。 |
+| Execution and Exit | 只做必要且已授權的變更，驗證、說明限制與回滾方式，達成需求後停止。 |
 
 完整內容請看 [`skills/engineering-pragmatism/SKILL.md`](skills/engineering-pragmatism/SKILL.md)（英文）。
 
@@ -69,14 +68,21 @@ Skill 包含十項原則，前面另有明確的 **Authorization and Trust Bound
 |---|---|---|
 | 「Linter 太慢，換成 Oxlint。」 | 直接取代 ESLint、刪除設定、回報速度提升。 | 在真實專案上分別計時、比對規則涵蓋與行為差異，並確認省下的秒數對 CI 是否有意義。 |
 | 「加一個格式化工具。」 | 對整個 repository 一次格式化並提交。 | 量測 diff 規模、評估審查與 `git blame` 成本，確有必要才提出獨立的純格式化提交。 |
-| 「要不要遷移到框架 X？」 | 直接開始遷移。 | 先問要解決什麼問題、量測基準、列出必須重建的安全控制，只有存在真實瓶頸時才建議有範圍的 PoC。 |
+| 「要不要遷移到框架 X？」 | 直接開始遷移。 | 先問要解決什麼問題、量測基準、列出必須重建的安全控制，依可核查的需求與風險判斷是否需要有限 PoC。 |
 | 「換一個更快的套件管理器。」 | 替換工具並更新所有依賴。 | 比較 lifecycle script 政策、lockfile 可重現性與來源驗證，並固定版本；不假設「更快」就是「更安全」。 |
 
 ## 技術選型決策流程
 
-<p align="center">
-  <img src="assets/decision-flow.svg" alt="決策流程：定義問題、量測基準、確認可量測的效益、確認安全控制得以保留、評估遷移成本與可逆性，再依風險程度採用並保留回滾路徑；否則保留現狀或停止。" width="100%">
-</p>
+依風險確認六個問題後，選擇並簡述：
+
+| 狀態 | 決策與下一步 |
+|---|---|
+| RETAIN | 現有方案滿足需求，且替換沒有實質效益或成本高於效益；保留。 |
+| INVESTIGATE | 證據不足；先限定問題、評估成本與停止條件，不直接遷移。 |
+| ADOPT | 理由充分、安全與前提滿足且已獲授權；採取最小必要變更。 |
+| BLOCKED | 安全、授權或必要前提無法滿足；停止受影響操作並說明障礙。 |
+
+這些是自然語言指引，不是宿主強制控制。低風險修改不需要完整報告或十項指標；安全修補、明確需求、相容性修正與必要維護可由可核查的必要性支持，不強制效能 benchmark。
 
 ## 適用情境
 
@@ -97,12 +103,12 @@ Skill 是一個只含 `SKILL.md` 的目錄。安裝就是把這個目錄複製�
 
 > **Codex 注意：** 目前 Codex 官方文件列出的使用者層級目錄是 `~/.agents/skills`。Codex CLI 0.163.0 仍會讀取舊的 `~/.codex/skills`。請只在其中一個位置安裝：Codex 不會合併同名 Skill，兩份都會出現。若你的版本沒有偵測到 Skill，請查閱對應版本的文件。
 
-以下指令**不會覆寫**已存在的同名 Skill，並從發布 Tag 安裝，讓你清楚知道安裝的是哪個版本。請把 `v1.0.0` 換成你審查過的版本。
+以下指令**不會覆寫**已存在的同名 Skill，並從發布 Tag 安裝，讓你清楚知道安裝的是哪個版本。安裝版本固定為 `v1.1.0`；如需其他版本，請使用你已審查過的 Tag。
 
 ### Windows（PowerShell）
 
 ```powershell
-$Version = 'v1.0.0'
+$Version = 'v1.1.0'
 $Src = Join-Path ([System.IO.Path]::GetTempPath()) "engineering-pragmatism-$Version"
 git clone --depth 1 --branch $Version https://github.com/Johnnnny0823/engineering-pragmatism.git $Src
 
@@ -120,7 +126,7 @@ if (Test-Path $Dest) {
 ### macOS／Linux
 
 ```bash
-VERSION=v1.0.0
+VERSION=v1.1.0
 SRC="$(mktemp -d)/engineering-pragmatism"
 git clone --depth 1 --branch "$VERSION" https://github.com/Johnnnny0823/engineering-pragmatism.git "$SRC"
 
@@ -202,7 +208,7 @@ $engineering-pragmatism 評估前端從 Next.js 遷移到 Vite，先不要改程
 我們的 CI 要跑 9 分鐘，找出真正的瓶頸並提出最小的修正。
 ```
 
-預期行為：Agent 會先說明問題、收集或請你提供基準量測、列出取捨與安全影響，然後建議最小改動或保留現狀。除非你要求，否則不應直接開始遷移。
+預期行為：Agent 依風險簡述六個問題與適當決策狀態，使用量測或可核查的必要性作為證據，再建議最小改動或保留現狀。只有已授權的遷移才可執行；小型修改不需完整評估報告。
 
 ## 案例：CyberShield AI
 
