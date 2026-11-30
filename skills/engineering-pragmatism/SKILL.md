@@ -115,6 +115,26 @@ Security-sensitive migrations require explicit regression verification.
 
 If a security control cannot be preserved or replaced with an equivalent verified mechanism, stop the migration.
 
+### Package Manager Security
+
+Supply chain security applies to the package manager itself. When selecting a package manager:
+
+- Prefer secure defaults and enforceable installation policies.
+- Evaluate lifecycle script restrictions and dependency allowlists.
+- Use reproducible lockfile-based installations.
+- Consider minimum package release age with controlled emergency security-update exceptions.
+- Evaluate registry trust, provenance and package integrity.
+- Pin package-manager versions.
+- Avoid unnecessary dependency updates and unreviewed installation scripts.
+- Treat package-manager security as version-dependent.
+- Benchmark installation performance on the user's actual filesystem.
+- Consider hardlink, symlink, copy-mode and disk-allocation limitations.
+- Prefer the smallest change that provides equivalent or stronger supply chain protection.
+
+Do not assume that a faster package manager is automatically more secure.
+
+Do not assume that a clean vulnerability audit proves the absence of malicious dependencies.
+
 ## 7. Performance Engineering
 
 Measure the relevant metrics before making performance claims.
