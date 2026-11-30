@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">Engineering Pragmatism</title>
+  <desc id="desc">Evidence over hype. Security over shortcuts. Minimal changes. Meaningful results.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1a2742" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="16" fill="url(#grid)" opacity="0.6"/>
+  <rect x="64" y="64" width="6" height="192" rx="3" fill="#3ddc97"/>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="96" y="100" fill="#3ddc97" font-family="'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" letter-spacing="2">AGENT SKILL · SKILL.md</text>
+    <text x="96" y="168" fill="#e6edf3" font-size="56" font-weight="700">Engineering Pragmatism</text>
+    <text x="96" y="214" fill="#8b9bb4" font-size="22">Evidence-driven, security-preserving, minimal-change</text>
+    <text x="96" y="244" fill="#8b9bb4" font-size="22">engineering for AI coding agents.</text>
+
+    <g font-size="24" font-weight="600" fill="#e6edf3">
+      <rect x="836" y="88" width="380" height="44" rx="10" fill="#14213a" stroke="#24324d"/>
+      <circle cx="860" cy="110" r="5" fill="#3ddc97"/>
+      <text x="878" y="118">Evidence over hype.</text>
+
+      <rect x="836" y="144" width="380" height="44" rx="10" fill="#14213a" stroke="#24324d"/>
+      <circle cx="860" cy="166" r="5" fill="#5b9cff"/>
+      <text x="878" y="174">Security over shortcuts.</text>
+
+      <rect x="836" y="200" width="380" height="72" rx="10" fill="#14213a" stroke="#24324d"/>
+      <circle cx="860" cy="222" r="5" fill="#f5a524"/>
+      <text x="878" y="230">Minimal changes.</text>
+      <text x="878" y="260">Meaningful results.</text>
+    </g>
+  </g>
+</svg>
